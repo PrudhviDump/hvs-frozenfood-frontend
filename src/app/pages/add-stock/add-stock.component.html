@@ -1,0 +1,63 @@
+
+<h2 class="mb-4">Add Stock</h2>
+
+<form [formGroup]="stockForm" (ngSubmit)="submit()">
+
+  <div formArrayName="items">
+
+    <div
+      *ngFor="let item of items.controls; let i = index"
+      [formGroupName]="i"
+      class="row align-items-end mb-3"
+    >
+
+      <div class="col-md-6">
+        <label class="form-label">Product</label>
+        <select class="form-select" formControlName="productId">
+          <option value="">-- Select Product --</option>
+          <option *ngFor="let p of products" [value]="p.id">
+            {{ p.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Quantity (kg)</label>
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          formControlName="quantityKg"
+        />
+      </div>
+
+      <div class="col-md-2">
+        <button
+          type="button"
+          class="btn btn-danger w-100"
+          (click)="removeItem(i)"
+          *ngIf="items.length > 1"
+        >
+          Remove
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-secondary mb-3" (click)="addItem()">
+    + Add Another Product
+  </button>
+
+  <div class="mb-3">
+    <label class="form-label">Total Amount Spent</label>
+    <input
+      type="number"
+      class="form-control"
+      formControlName="totalAmountSpent"
+    />
+  </div>
+
+  <button class="btn btn-primary">Save Stock</button>
+
+</form>

@@ -1,0 +1,43 @@
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="fw-bold mb-3">Stock Overview</h5>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Received (kg)</th>
+            <th>Sold (kg)</th>
+            <th>Balance (kg)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of data">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.categoryName }}</td>
+            <td>{{ item.receivedKg | number:'1.0-2' }}</td>
+            <td>{{ item.soldKg | number:'1.0-2' }}</td>
+            <td [ngClass]="{
+                  'text-success fw-bold': remaining(item) > 20,
+                  'text-warning fw-bold': remaining(item) > 5 && remaining(item) <= 20,
+                  'text-danger fw-bold': remaining(item) <= 5
+                }">
+              {{ remaining(item) | number:'1.0-2' }}
+            </td>
+          </tr>
+        </tbody>
+        <tfoot class="table-light fw-bold">
+          <tr>
+            <td colspan="2" class="text-end">TOTAL</td>
+            <td>{{ getTotalReceived() | number:'1.0-2' }}</td>
+            <td>{{ getTotalSold() | number:'1.0-2' }}</td>
+            <td>{{ getTotalRemaining() | number:'1.0-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+

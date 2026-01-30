@@ -1,0 +1,15 @@
+<div class="mb-4">
+  <h2 class="fw-bold">Dashboard</h2>
+  <p class="text-muted">Stock & sales overview</p>
+</div>
+
+<app-summary-cards
+  [totalProducts]="totalProducts"
+  [receivedKg]="totalReceivedKg"
+  [soldKg]="totalSoldKg"
+  [balanceKg]="totalBalanceKg">
+</app-summary-cards>
+
+<div class="mt-4">
+  <app-stock-table [data]="dashboardStock"></app-stock-table>
+</div>

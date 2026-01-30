@@ -1,0 +1,85 @@
+<div class="card shadow mt-4">
+  <div class="card-body">
+
+    <h4 class="fw-bold mb-4">Sell Products / Create Bill</h4>
+
+    <form [formGroup]="billForm" (ngSubmit)="submitBill()">
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center fixed-table">
+
+          <thead class="table-dark">
+            <tr>
+              <th style="width: 25%">Product</th>
+              <th style="width: 15%">Available (kg)</th>
+              <th style="width: 15%">Quantity (kg)</th>
+              <th style="width: 20%">Price / kg (₹)</th>
+              <th style="width: 25%">Total (₹)</th>
+            </tr>
+          </thead>
+
+          <tbody formArrayName="items">
+            <tr *ngFor="let row of items.controls; let i = index" [formGroupName]="i">
+
+              <!-- Product Name -->
+              <td class="text-start fw-semibold">
+                {{ row.get('productName')?.value }}
+              </td>
+
+              <!-- Available Stock -->
+              <td>
+                {{ row.get('availableKg')?.value | number:'1.0-2' }}
+              </td>
+
+              <!-- Quantity -->
+              <td>
+                <input
+                  type="number"
+                  class="form-control form-control-sm text-end"
+                  formControlName="quantityKg"
+                  [max]="row.get('availableKg')?.value"
+                />
+              </td>
+
+              <!-- Price -->
+              <td>
+                <input
+                  type="number"
+                  class="form-control form-control-sm text-end"
+                  formControlName="pricePerKg"
+                />
+              </td>
+
+              <!-- Row Total -->
+              <td class="fw-bold">
+                {{ row.get('total')?.value | number:'1.0-2' }}
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <!-- GRAND TOTAL -->
+      <div class="d-flex justify-content-end mt-3">
+        <h5 class="fw-bold">
+          Grand Total : ₹ {{ getGrandTotal() | number:'1.0-2' }}
+        </h5>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <div class="d-flex justify-content-end mt-3">
+        <button
+          type="submit"
+          class="btn btn-success px-4"
+          [disabled]="billForm.invalid"
+        >
+          Create Bill
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
